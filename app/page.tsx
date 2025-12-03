@@ -34,7 +34,7 @@ const CURRENCIES = [
 
 const findCurrency = (code) => CURRENCIES.find((c) => c.code === code) || CURRENCIES[0];
 
-/* --- RATE CALCULATOR --- */
+/* --- RATE CALCULATOR COMPONENT --- */
 const RateCalculator = () => {
   const [sendAmount, setSendAmount] = useState(1000);
   const [fromCode, setFromCode] = useState("USD");
@@ -163,7 +163,7 @@ const RateCalculator = () => {
   );
 };
 
-/* --- SUB COMPONENTS --- */
+/* --- STAT ITEM COMPONENT --- */
 const StatItem = ({ label, value }) => (
   <div className="flex flex-col md:items-start items-center text-center md:text-left">
     <div className="text-3xl lg:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-slate-800 to-slate-600 tracking-tight">{value}</div>
@@ -171,23 +171,17 @@ const StatItem = ({ label, value }) => (
   </div>
 );
 
-const FeatureCard = ({ icon: Icon, title, desc }) => (
-  <div className="group p-6 rounded-3xl bg-white border border-slate-100 shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1">
-    <div className="w-12 h-12 rounded-2xl bg-emerald-50 flex items-center justify-center mb-4 group-hover:bg-emerald-500 transition-colors duration-300">
-        <Icon className="w-6 h-6 text-emerald-600 group-hover:text-white transition-colors" />
-    </div>
-    <h4 className="text-lg font-bold text-slate-900 mb-2">{title}</h4>
-    <p className="text-slate-500 text-sm leading-relaxed">{desc}</p>
-  </div>
-);
-
-/* --- MAIN PAGE --- */
+/* --- MAIN PAGE COMPONENT --- */
 export default function Home() {
   const router = useRouter();
+  
+  // --- STATE DEFINITIONS ---
+  // These were likely missing in your previous paste
   const [isProductsDropdownOpen, setIsProductsDropdownOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const dropdownRef = useRef(null);
+  const dropdownRef = useRef(null); // This is the ref causing your error
 
+  // --- CLICK OUTSIDE LOGIC ---
   useEffect(() => {
     function handleClickOutside(event) {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
@@ -199,13 +193,13 @@ export default function Home() {
   }, [dropdownRef]);
 
   const PRODUCTS = [
-    { name: "Remittance", slug: "remittance", icon: Send, desc: "Instant transfers" },
-    { name: "Kundi Card", slug: "card", icon: CreditCard, desc: "Virtual & Physical" },
-    { name: "KundiPay", slug: "Kundipay", icon: Banknote, desc: "Scan to pay" },
-    { name: "Funeral Cover", slug: "funeral-cover", icon: HeartHandshake, desc: "Family protection" },
-    { name: "Instant Loan", slug: "instant-loan", icon: Sparkles, desc: "Get liquidity" },
-    { name: "KundiSave", slug: "Kundistore", icon: Globe, desc: "High yield savings" },
-    { name: "Kundi Airtime", slug: "airtime", icon: Smartphone, desc: "Top up instantly" },
+    { name: "Remittance", slug: "kundi_remittance", icon: Send, desc: "Instant transfers" },
+    { name: "Kundi Card", slug: "kundi_card", icon: CreditCard, desc: "Virtual & Physical" },
+    { name: "KundiPay", slug: "kundi_pay", icon: Banknote, desc: "Scan to pay" },
+    { name: "Funeral Cover", slug: "kundi_funeralcover", icon: HeartHandshake, desc: "Family protection" },
+    { name: "Instant Loan", slug: "kundi_instantloan", icon: Sparkles, desc: "Get liquidity" },
+    { name: "KundiSave", slug: "kundi_save", icon: Globe, desc: "High yield savings" },
+    { name: "Kundi Airtime", slug: "kundi_airtime", icon: Smartphone, desc: "Top up instantly" },
   ];
 
   return (
@@ -217,17 +211,17 @@ export default function Home() {
         <div className="absolute bottom-[-20%] right-[-10%] w-[60vw] h-[60vw] bg-blue-200/20 rounded-full blur-[120px] mix-blend-multiply opacity-50" />
       </div>
 
-      {/* FLOATING NAV */}
+      {/* FLOATING NAV (Updated) */}
       <nav className="fixed top-4 left-1/2 -translate-x-1/2 w-[95%] max-w-6xl z-50 transition-all duration-300">
         <div className="rounded-full bg-white/90 backdrop-blur-xl border border-white/40 shadow-[0_8px_30px_rgb(0,0,0,0.04)] px-5 py-3 flex items-center justify-between">
           
-          <div className="flex items-center gap-2.5 cursor-pointer">
+          <Link href="/" className="flex items-center gap-2.5 cursor-pointer">
             <div className="relative h-9 w-9 rounded-full bg-slate-900 flex items-center justify-center shadow-lg shadow-slate-900/20 overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-tr from-emerald-500 to-teal-400 opacity-20"></div>
               <span className="font-extrabold text-white text-sm relative z-10">K</span>
             </div>
             <span className="text-xl font-bold tracking-tight text-slate-900">Kundi</span>
-          </div>
+          </Link>
 
           {/* Desktop Links */}
           <div className="hidden md:flex items-center gap-1 bg-slate-100/50 p-1 rounded-full border border-slate-200/50">
@@ -263,7 +257,9 @@ export default function Home() {
                 )}
             </div>
             <Link href="#features" className="px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-white rounded-full transition-all">Why Us</Link>
-            <Link href="#rates" className="px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-white rounded-full transition-all">Rates</Link>
+            
+            {/* ADDED ABOUT US LINK */}
+            <Link href="/about" className="px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-white rounded-full transition-all">About Us</Link>
           </div>
 
           <div className="hidden md:flex items-center gap-3">
@@ -453,7 +449,7 @@ export default function Home() {
                     <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-sm text-indigo-600">
                         <TrendingUp className="w-6 h-6" />
                     </div>
-                    <span className="bg-indigo-200/50 text-indigo-700 px-2 py-1 rounded text-xs font-bold">UP TO 10% APY</span>
+                    <span className="bg-indigo-200/50 text-indigo-700 px-2 py-1 rounded text-xs font-bold">6% APY</span>
                 </div>
                 <h3 className="text-xl font-bold text-slate-900 mb-2">Kundi Save</h3>
                 <p className="text-slate-500 text-sm">Earn dollar interest on your savings. Withdraw anytime.</p>
@@ -465,7 +461,7 @@ export default function Home() {
                     <HeartHandshake className="w-6 h-6" />
                  </div>
                  <h3 className="text-xl font-bold text-slate-900 mb-2">Funeral Cover</h3>
-                 <p className="text-slate-500 text-sm">Protect your family back home starting from just R35/month.</p>
+                 <p className="text-slate-500 text-sm">Protect your family back home starting from just $2/month.</p>
             </div>
 
             {/* Feature 5: Loans */}
@@ -536,6 +532,58 @@ export default function Home() {
                   </div>
                </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ABOUT US TEASER (NEWLY ADDED) */}
+      <section className="py-24 bg-white relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 lg:px-16">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 shadow-sm mb-6">
+                <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span className="text-xs font-bold text-slate-600 tracking-wide uppercase">Our Mission</span>
+              </div>
+              <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight mb-6">
+                Financial dignity for <br/>
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-500">everyone.</span>
+              </h2>
+              <p className="text-lg text-slate-500 mb-8 leading-relaxed">
+                We believe high-end financial tools shouldn't be reserved for the wealthy. Kundi is building the digital infrastructure to bring world-class banking, savings, and credit to the communities that need them most.
+              </p>
+              
+              <div className="flex gap-4">
+                 <Link href="/about" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-900 text-white font-bold hover:bg-slate-800 transition-all">
+                    Read our Story <ArrowRight className="w-4 h-4" />
+                 </Link>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+               <div className="space-y-4 mt-8">
+                  <div className="bg-slate-50 p-6 rounded-3xl border border-slate-100">
+                     <div className="text-3xl font-extrabold text-slate-900 mb-1">100%</div>
+                     <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">Black Owned</div>
+                  </div>
+                  <div className="bg-emerald-600 p-6 rounded-3xl border border-emerald-500 text-white shadow-xl shadow-emerald-200">
+                     <div className="text-3xl font-extrabold mb-1">Zero</div>
+                     <div className="text-xs font-bold text-emerald-200 uppercase tracking-wider">Hidden Fees</div>
+                  </div>
+               </div>
+               <div className="space-y-4">
+                  <div className="bg-slate-50 p-6 rounded-3xl border border-slate-100">
+                     <div className="text-3xl font-extrabold text-slate-900 mb-1">24/7</div>
+                     <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">Human Support</div>
+                  </div>
+                  <div className="bg-slate-900 p-6 rounded-3xl border border-slate-800 text-white shadow-xl">
+                     <div className="text-3xl font-extrabold mb-1">Safe</div>
+                     <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">Bank Grade</div>
+                  </div>
+               </div>
+            </div>
+
           </div>
         </div>
       </section>

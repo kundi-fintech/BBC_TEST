@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import ProductSwitcher from "../../components/ProductSwitcher"; 
 import {
   ArrowLeft,
   Send,
@@ -59,7 +60,7 @@ export default function RemittancePage() {
       {/* NAV */}
       <nav className="relative z-50 px-6 py-6 max-w-7xl mx-auto flex justify-between items-center">
         <Link
-            href="/products"
+            href="/"
             className="group flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-emerald-600 transition-colors"
         >
             <div className="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center group-hover:border-emerald-200 shadow-sm">
@@ -300,6 +301,10 @@ export default function RemittancePage() {
             </div>
         </div>
       </div>
+
+      {/* FOOTER NAV / SWITCHER */}
+      <ProductSwitcher />
+
     </div>
   );
 }
