@@ -25,12 +25,12 @@ export default function AboutPage() {
   // --- NAVIGATION LOGIC (This was missing) ---
   const [isProductsDropdownOpen, setIsProductsDropdownOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const dropdownRef = useRef(null);
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
 
   // Close dropdown when clicking outside
   useEffect(() => {
-    function handleClickOutside(event) {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+    function handleClickOutside(event: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
         setIsProductsDropdownOpen(false);
       }
     }
@@ -250,7 +250,13 @@ export default function AboutPage() {
 
 /* --- SUB COMPONENTS --- */
 
-const ValueCard = ({ icon: Icon, title, desc }) => (
+interface ValueCardProps {
+    icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
+    title: string;
+    desc: string;
+}
+
+const ValueCard = ({ icon: Icon, title, desc }: ValueCardProps) => (
     <div className="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
         <div className="w-12 h-12 rounded-2xl bg-emerald-50 flex items-center justify-center text-emerald-600 mb-6">
             <Icon className="w-6 h-6" />
@@ -260,7 +266,13 @@ const ValueCard = ({ icon: Icon, title, desc }) => (
     </div>
 )
 
-const TimelineItem = ({ year, title, desc }) => (
+interface TimelineItemProps {
+    year: string;
+    title: string;
+    desc: string;
+}
+
+const TimelineItem = ({ year, title, desc }: TimelineItemProps) => (
     <div className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
         
         {/* Dot */}
@@ -279,6 +291,10 @@ const TimelineItem = ({ year, title, desc }) => (
     </div>
 )
 
-const UserIcon = ({className}) => (
+interface UserIconProps {
+    className?: string;
+}
+
+const UserIcon = ({className}: UserIconProps) => (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
 )
